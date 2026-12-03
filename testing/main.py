@@ -62,7 +62,9 @@ MAX_RANGE_CM = 400                    # HC-SR04 range is 2-400 cm
 DEFAULT_ENV = (20.0, 1013.25, 50.0)   # temperature degC, pressure hPa, humidity %
 FILTER_SIZE = 3                       # median of the last 3 valid readings
 MAX_MISSES = 3                        # misses in a row before showing "---"
-
+LOW = 10
+MID = 40
+HIGH = 70
 # ---- Units: index = unit_idx ----
 UNITS = ("cm", "in")
 CM_PER_UNIT = (1.0, 2.54)
@@ -219,7 +221,7 @@ def main():
                 # ---- Draw display (only redraws when something changed) ----
                 if display is not None:
                     try:
-                        display.update_display(distance, unit_idx)
+                        display.update_display(distance, unit_idx, LOW=10, MID=40, HIGH=70)
                     except OSError:
                         print("OLED I2C error - continuing without display")
                         display = None
@@ -249,3 +251,4 @@ def main():
 # Run this only when executed directly, not when imported
 if __name__ == "__main__":
     main()
+
