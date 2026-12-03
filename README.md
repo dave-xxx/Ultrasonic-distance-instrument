@@ -107,7 +107,7 @@ Individual test scripts created during development to verify each component sepa
 ### Week 5 (current)
 - everything have to work
 - video of how it works
-- make poster (?)
+- make poster (?) hang it out 10.12.2026 at 8:00, defense at 11:00
 - table of measured values (Vojta)
 - reorganize folders and README
 
