@@ -90,7 +90,7 @@ class ParkingDisplay:
                 self.oled.pixel(pos_x + x, pos_y + y, value)
 
 
-    def update_display(self, distance: float | None, unit_idx: int = 0) -> bool:
+    def update_display(self, distance: float | None, unit_idx: int = 0, LOW=10, MID=40, HIGH=70) -> bool:
         """
         Updates the OLED screen with the current distance, active segments, and unit.
         The screen is redrawn only when something visible changed, because one
@@ -112,11 +112,11 @@ class ParkingDisplay:
             text_color = 1
         else:
             # Number of filled thirds according to the distance in cm
-            if distance <= 10:
+            if distance <= LOW:
                 segments = 3
-            elif distance <= 40:
+            elif distance <= MID:
                 segments = 2
-            elif distance <= 70:
+            elif distance <= HIGH:
                 segments = 1
             else:
                 segments = 0
@@ -170,3 +170,4 @@ if __name__ == "__main__":
             time.sleep(2)
     except KeyboardInterrupt:
         display.clear()
+
