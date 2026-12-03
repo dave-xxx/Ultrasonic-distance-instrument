@@ -99,13 +99,13 @@ Individual test scripts created during development to verify each component sepa
 - timing in Flowchart (David)
 - links in README (Vojta)
 
-### Week 4 (current)
+### Week 4
 - test all codes together with main.py
 - video of how it works?
 - translate comments in codes to english (everyone)
 - add more comments into codes (everyone)
 
-### Week 5
+### Week 5 (current)
 - everything have to work
 - make poster (?)
 
