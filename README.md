@@ -101,13 +101,15 @@ Individual test scripts created during development to verify each component sepa
 
 ### Week 4
 - test all codes together with main.py
-- video of how it works?
 - translate comments in codes to english (everyone)
 - add more comments into codes (everyone)
 
 ### Week 5 (current)
 - everything have to work
+- video of how it works
 - make poster (?)
+- table of measured values (Vojta)
+- reorganize folders and README
 
 ## Hardware design
 
