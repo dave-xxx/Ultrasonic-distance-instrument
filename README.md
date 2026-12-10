@@ -12,6 +12,7 @@ The measured value is shown on an SH1106 OLED screen styled like a reversing cam
 - [Work plan](#work-plan)
 - [Hardware design](#hardware-design)
 - [Flowchart](#flowchart)
+- [Oled display](#oled-display)
 - [References](#references)
 
 ## Team members:
@@ -53,7 +54,7 @@ The measured value is shown on an SH1106 OLED screen styled like a reversing cam
 - takes a variable representing the distance and beeps accordingly
 - adjusts the beeping speed according to distance
 
-### Button – [`drivers/debouncer`](drivers/debouncer)
+### Button – [`drivers/button.py`](drivers/button.py)
 - pressing the button switches the displayed units (`cm` or `inch`)
 
 ## Software & Repository structure
@@ -69,8 +70,9 @@ Refactored object-oriented modules and hardware libraries used by `main.py`:
 - [`drivers/sh1106.py`](drivers/sh1106.py) – Low-level I2C driver for the SH1106 OLED display.
 - [`drivers/buzzer.py`](drivers/buzzer.py) – Piezo buzzer control class (PWM beeping intervals based on distance).
 - [`drivers/bme280.py`](drivers/bme280.py) – Driver for the BME280 temperature, humidity, and pressure sensor.
+- [`drivers/button.py`](drivers/button.py) – Button handling and debouncing module.
 - [`drivers/gpio_devices.py`](drivers/gpio_devices.py) – Helper module for GPIO peripherals.
-- [`drivers/debouncer`](drivers/debouncer) – Button debouncing module.
+- [`drivers/old_versions/`](drivers/old_versions/) – Archived previous versions of the driver modules.
 
 ### Standalone Component Tests ([`codes/`](codes/))
 Individual test scripts created during development to verify each component separately:
@@ -78,6 +80,7 @@ Individual test scripts created during development to verify each component sepa
 - [`codes/update_display.py`](codes/update_display.py) / [`codes/sh1106-test.py`](codes/sh1106-test.py) – OLED display and graphics test scripts.
 - [`codes/buzzer-test.py`](codes/buzzer-test.py) – Piezo buzzer test script.
 - [`codes/main-test.py`](codes/main-test.py) – Integration test script.
+- [`codes/old_versions/`](codes/old_versions/) – Archived previous versions of test scripts and `main.py`.
 
 ## Work plan
 ### Week 1
@@ -172,4 +175,3 @@ The Echo output has a level of 5 V, but the Pico Micro-controller GPIO can withs
 - [HC-SR04 Ultrasonic Sensor Datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
 - [BME280 Environmental Sensor module](https://gitlab.fekt.vut.cz/fryza/micropython-course-labs/-/blob/main/examples/_modules/bme280.py?ref_type=heads)
 - [SH1106 OLED Driver module](https://gitlab.fekt.vut.cz/fryza/micropython-course-labs/-/blob/main/examples/_modules/sh1106.py?ref_type=heads)
-
