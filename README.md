@@ -14,6 +14,7 @@ The measured value is shown on an SH1106 OLED screen styled like a reversing cam
 - [Flowchart](#flowchart)
 - [Oled display](#oled-display)
 - [Measurement accuracy](#measurement-accuracy)
+- [Documentation (Sphinx)](#documentation-sphinx)
 - [References](#references)
 
 ## Team members:
@@ -82,6 +83,13 @@ Individual test scripts created during development to verify each component sepa
 - [`codes/buzzer-test.py`](codes/buzzer-test.py) – Piezo buzzer test script.
 - [`codes/main-test.py`](codes/main-test.py) – Integration test script.
 - [`codes/old_versions/`](codes/old_versions/) – Archived previous versions of test scripts and `main.py`.
+
+### Sphinx Documentation ([`docs/`](docs/))
+Source files for generating HTML API documentation of the component classes:
+- [`docs/conf.py`](docs/conf.py) – Sphinx configuration (including MicroPython mock imports).
+- [`docs/index.rst`](docs/index.rst) – Documentation landing page and table of contents.
+- [`docs/api.rst`](docs/api.rst) – Public API reference for `HCSR04Measure`, `ParkingDisplay`, `ParkingBuzzer`, `Button`, and `main.py`.
+- [`docs/requirements.txt`](docs/requirements.txt) – Python packages required to build the documentation locally.
 
 ## Work plan
 ### Week 1
@@ -191,6 +199,21 @@ To verify the accuracy of the HC-SR04 sensor with BME280 speed-of-sound compensa
 
 - In the main operating range (40–110 cm), the measurement error stays within **±0.3 cm**, matching the datasheet accuracy of the HC-SR04.
 - The larger deviation at **0 cm** (+5.40 cm) is caused by the sensor's physical minimum range (~2 cm blind zone).
+
+## Documentation (Sphinx)
+The public interfaces of the custom component classes (`HCSR04Measure`, `ParkingDisplay`, `ParkingBuzzer`, `Button`, and `DistanceFilter`) are documented using **Sphinx**. Source files are located in [`docs/`](docs/).
+
+### Building locally
+1. Make sure Python 3.10+ is installed on your computer.
+2. Install the documentation dependencies listed in [`docs/requirements.txt`](docs/requirements.txt):
+   ```bash
+   pip install -r docs/requirements.txt
+   ```
+3. Run Sphinx from the repository root to generate the HTML output:
+   ```bash
+   sphinx-build -b html docs docs/_build/html
+   ```
+4. Open `docs/_build/html/index.html` in a web browser.
 
 ## References
 <!-- - [Raspberry Pi Pico W Documentation](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
