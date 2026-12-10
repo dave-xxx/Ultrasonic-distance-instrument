@@ -13,6 +13,7 @@ The measured value is shown on an SH1106 OLED screen styled like a reversing cam
 - [Hardware design](#hardware-design)
 - [Flowchart](#flowchart)
 - [Oled display](#oled-display)
+- [Measurement accuracy](#measurement-accuracy)
 - [References](#references)
 
 ## Team members:
@@ -168,6 +169,28 @@ The Echo output has a level of 5 V, but the Pico Micro-controller GPIO can withs
 
 ## Oled display
 ![reverse camera filled](images/reverse_camera_filled.png)
+
+## Measurement accuracy
+To verify the accuracy of the HC-SR04 sensor with BME280 speed-of-sound compensation, the measured values were compared against actual reference distances from 0 cm to 120 cm:
+
+| Actual distance<br>(cm) | Measured distance<br>(cm) | Error<br>(cm) |
+|:---:|:---:|:---:|
+| 0 | 5.40 | +5.40 |
+| 10 | 11.10 | +1.10 |
+| 20 | 21.50 | +1.50 |
+| 30 | 30.70 | +0.70 |
+| 40 | 40.10 | +0.10 |
+| 50 | 50.10 | +0.10 |
+| 60 | 60.20 | +0.20 |
+| 70 | 70.10 | +0.10 |
+| 80 | 80.20 | +0.20 |
+| 90 | 90.30 | +0.30 |
+| 100 | 100.00 | 0.00 |
+| 110 | 109.70 | -0.30 |
+| 120 | 119.00 | -1.00 |
+
+- In the main operating range (40–110 cm), the measurement error stays within **±0.3 cm**, matching the datasheet accuracy of the HC-SR04.
+- The larger deviation at **0 cm** (+5.40 cm) is caused by the sensor's physical minimum range (~2 cm blind zone).
 
 ## References
 <!-- - [Raspberry Pi Pico W Documentation](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
